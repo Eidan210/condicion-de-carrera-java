@@ -1,4 +1,31 @@
-# Condición de carrera en Java: cuenta bancaria con hilos
+<div align="center">
+
+<a href="https://eidan210.github.io/portafolio-junior/">
+  <img src="docs/assets/banner.svg" alt="Condición de carrera" width="100%"/>
+</a>
+
+<br/>
+
+![Java](https://img.shields.io/badge/Java-21-B91C1C?style=for-the-badge&logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-build-B91C1C?style=for-the-badge&logo=apachemaven&logoColor=white)
+![synchronized](https://img.shields.io/badge/synchronized-bloqueo-B91C1C?style=for-the-badge)
+![AtomicInteger](https://img.shields.io/badge/AtomicInteger-sin_bloqueo-B91C1C?style=for-the-badge)
+
+**Provoca una condición de carrera y la corrige.**<br/>
+Cinco hilos sobre una cuenta bancaria, con synchronized y con AtomicInteger.
+
+[El problema](#el-problema) ·
+[Solución 1: synchronized](#solución-1-synchronized) ·
+[Solución 2: AtomicInteger](#solución-2-atomicinteger) ·
+[Comparación](#comparación) ·
+[Cómo ejecutarlo](#cómo-ejecutarlo) ·
+[Qué aprendí](#qué-aprendí)
+
+</div>
+
+---
+
+## Sobre el proyecto
 
 Proyecto de práctica de **concurrencia en Java**. Primero se provoca una condición de carrera con una cuenta bancaria compartida por 5 hilos, y luego se corrige de dos formas: con `synchronized` y con `AtomicInteger`.
 
@@ -95,3 +122,8 @@ El historial muestra el recorrido del taller: versión con el error, corrección
 - Una condición de carrera no da error ni excepción: el programa termina bien con un resultado equivocado.
 - Es intermitente: una ejecución correcta no prueba que el código sea seguro, por eso hay que probar con mucha carga y varias veces.
 - `synchronized` y `AtomicInteger` resuelven el problema de formas distintas, y cada uno conviene según el caso.
+
+<div align="center">
+<br/>
+<sub>Hecho por <a href="https://github.com/Eidan210">Eidan210</a> · <a href="https://eidan210.github.io/portafolio-junior/">Ver mi portafolio</a></sub>
+</div>

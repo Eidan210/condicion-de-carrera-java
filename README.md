@@ -29,6 +29,8 @@ Cinco hilos sobre una cuenta bancaria, con synchronized y con AtomicInteger.
 
 Proyecto de práctica de **concurrencia en Java**. Primero se provoca una condición de carrera con una cuenta bancaria compartida por 5 hilos, y luego se corrige de dos formas: con `synchronized` y con `AtomicInteger`.
 
+<img src="docs/assets/features.svg" alt="El error, los hilos y las dos soluciones" width="100%"/>
+
 ## El problema
 
 5 hilos (`Runnable` + `join`) depositan 1 unidad cada vez en **la misma cuenta**, repitiéndolo muchas veces. Si todo funcionara bien, el saldo final sería:
@@ -44,6 +46,8 @@ public void depositar(int monto){
 ```
 
 `saldo += monto` parece una sola operación, pero son tres pasos: **leer** el saldo, **sumar** el monto y **escribir** el resultado. Si dos hilos leen el mismo valor a la vez, ambos escriben el mismo resultado y **se pierde un depósito**. Java no lanza ninguna excepción: el programa termina normal con un saldo equivocado.
+
+<img src="docs/assets/flow.svg" alt="Dos hilos leen el mismo saldo, suman, escriben el mismo resultado y se pierde un depósito" width="100%"/>
 
 ## Evidencia de la condición de carrera
 
